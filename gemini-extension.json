@@ -1,0 +1,29 @@
+{
+  "name": "pulsepost",
+  "version": "1.0.0",
+  "description": "Schedule, publish and manage social media posts across X, Threads, Bluesky, Mastodon, YouTube, TikTok, Pinterest, Telegram and more from Gemini CLI with PulsePost.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "pulsepost": {
+      "httpUrl": "${PULSEPOST_BASE_URL:-https://nindzia.com}/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PULSEPOST_API_KEY}"
+      },
+      "timeout": 60000
+    }
+  },
+  "settings": [
+    {
+      "name": "PulsePost API key",
+      "description": "Your PulsePost API key (PulsePost > Settings > Agents / Dev). Keys starting with pp_ belong to the current platform.",
+      "envVar": "PULSEPOST_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "PulsePost base URL",
+      "description": "Optional. Leave empty to use https://nindzia.com. Set it only if PulsePost support gave you another server address, with no trailing slash.",
+      "envVar": "PULSEPOST_BASE_URL",
+      "sensitive": false
+    }
+  ]
+}
